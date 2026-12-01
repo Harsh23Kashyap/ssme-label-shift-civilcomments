@@ -1,0 +1,247 @@
+[
+ {
+  "run": 0,
+  "model": "alg_CORAL",
+  "acc_gt": 0.8830036925744869,
+  "acc_ssme": 0.8735294117647059,
+  "acc_labeled": 0.85
+ },
+ {
+  "run": 0,
+  "model": "alg_ERM",
+  "acc_gt": 0.9205124755198756,
+  "acc_ssme": 0.9362745098039216,
+  "acc_labeled": 0.8
+ },
+ {
+  "run": 0,
+  "model": "alg_IRM",
+  "acc_gt": 0.8795951622789314,
+  "acc_ssme": 0.9147058823529411,
+  "acc_labeled": 0.75
+ },
+ {
+  "run": 0,
+  "model": "alg_ERM_seed1",
+  "acc_gt": 0.9208413687940081,
+  "acc_ssme": 0.9431372549019608,
+  "acc_labeled": 0.85
+ },
+ {
+  "run": 0,
+  "model": "alg_ERM_seed2",
+  "acc_gt": 0.9197799405002167,
+  "acc_ssme": 0.9382352941176471,
+  "acc_labeled": 0.8
+ },
+ {
+  "run": 0,
+  "model": "alg_IRM_seed1",
+  "acc_gt": 0.8873540536096037,
+  "acc_ssme": 0.9235294117647059,
+  "acc_labeled": 0.65
+ },
+ {
+  "run": 0,
+  "model": "alg_IRM_seed2",
+  "acc_gt": 0.8866663676727811,
+  "acc_ssme": 0.9284313725490196,
+  "acc_labeled": 0.75
+ },
+ {
+  "run": 1,
+  "model": "alg_CORAL",
+  "acc_gt": 0.882510352663288,
+  "acc_ssme": 0.8872549019607843,
+  "acc_labeled": 0.8
+ },
+ {
+  "run": 1,
+  "model": "alg_ERM",
+  "acc_gt": 0.9204078276599243,
+  "acc_ssme": 0.9509803921568627,
+  "acc_labeled": 0.95
+ },
+ {
+  "run": 1,
+  "model": "alg_IRM",
+  "acc_gt": 0.8826150005232393,
+  "acc_ssme": 0.9098039215686274,
+  "acc_labeled": 0.9
+ },
+ {
+  "run": 1,
+  "model": "alg_ERM_seed1",
+  "acc_gt": 0.9214842056479945,
+  "acc_ssme": 0.95,
+  "acc_labeled": 0.9
+ },
+ {
+  "run": 1,
+  "model": "alg_ERM_seed2",
+  "acc_gt": 0.9202583307171368,
+  "acc_ssme": 0.9450980392156861,
+  "acc_labeled": 1.0
+ },
+ {
+  "run": 1,
+  "model": "alg_IRM_seed1",
+  "acc_gt": 0.8908672317651104,
+  "acc_ssme": 0.9147058823529411,
+  "acc_labeled": 0.95
+ },
+ {
+  "run": 1,
+  "model": "alg_IRM_seed2",
+  "acc_gt": 0.8882809346548863,
+  "acc_ssme": 0.9245098039215687,
+  "acc_labeled": 0.95
+ },
+ {
+  "run": 2,
+  "model": "alg_CORAL",
+  "acc_gt": 0.8822263084719918,
+  "acc_ssme": 0.8470588235294118,
+  "acc_labeled": 0.9
+ },
+ {
+  "run": 2,
+  "model": "alg_ERM",
+  "acc_gt": 0.9222017909733746,
+  "acc_ssme": 0.9166666666666665,
+  "acc_labeled": 0.8
+ },
+ {
+  "run": 2,
+  "model": "alg_IRM",
+  "acc_gt": 0.881060232318249,
+  "acc_ssme": 0.9068627450980392,
+  "acc_labeled": 0.8
+ },
+ {
+  "run": 2,
+  "model": "alg_ERM_seed1",
+  "acc_gt": 0.9208563184882869,
+  "acc_ssme": 0.9225490196078432,
+  "acc_labeled": 0.8
+ },
+ {
+  "run": 2,
+  "model": "alg_ERM_seed2",
+  "acc_gt": 0.9211702620681407,
+  "acc_ssme": 0.9225490196078432,
+  "acc_labeled": 0.75
+ },
+ {
+  "run": 2,
+  "model": "alg_IRM_seed1",
+  "acc_gt": 0.8910017790136192,
+  "acc_ssme": 0.9058823529411765,
+  "acc_labeled": 0.75
+ },
+ {
+  "run": 2,
+  "model": "alg_IRM_seed2",
+  "acc_gt": 0.8879071922979175,
+  "acc_ssme": 0.9058823529411765,
+  "acc_labeled": 0.7
+ },
+ {
+  "run": 3,
+  "model": "alg_CORAL",
+  "acc_gt": 0.8829737931859294,
+  "acc_ssme": 0.8450980392156864,
+  "acc_labeled": 0.85
+ },
+ {
+  "run": 3,
+  "model": "alg_ERM",
+  "acc_gt": 0.9213496583994857,
+  "acc_ssme": 0.9401960784313725,
+  "acc_labeled": 0.95
+ },
+ {
+  "run": 3,
+  "model": "alg_IRM",
+  "acc_gt": 0.8794606150304226,
+  "acc_ssme": 0.9274509803921569,
+  "acc_labeled": 0.9
+ },
+ {
+  "run": 3,
+  "model": "alg_ERM_seed1",
+  "acc_gt": 0.9213646080937645,
+  "acc_ssme": 0.9313725490196079,
+  "acc_labeled": 0.95
+ },
+ {
+  "run": 3,
+  "model": "alg_ERM_seed2",
+  "acc_gt": 0.9200789343857918,
+  "acc_ssme": 0.9352941176470588,
+  "acc_labeled": 0.85
+ },
+ {
+  "run": 3,
+  "model": "alg_IRM_seed1",
+  "acc_gt": 0.8889536708974302,
+  "acc_ssme": 0.9313725490196079,
+  "acc_labeled": 0.85
+ },
+ {
+  "run": 3,
+  "model": "alg_IRM_seed2",
+  "acc_gt": 0.8858590841817284,
+  "acc_ssme": 0.9284313725490196,
+  "acc_labeled": 0.8
+ },
+ {
+  "run": 4,
+  "model": "alg_CORAL",
+  "acc_gt": 0.8832727870715044,
+  "acc_ssme": 0.8607843137254902,
+  "acc_labeled": 0.95
+ },
+ {
+  "run": 4,
+  "model": "alg_ERM",
+  "acc_gt": 0.9216636019793395,
+  "acc_ssme": 0.9411764705882352,
+  "acc_labeled": 1.0
+ },
+ {
+  "run": 4,
+  "model": "alg_IRM",
+  "acc_gt": 0.8823608557205005,
+  "acc_ssme": 0.9372549019607842,
+  "acc_labeled": 1.0
+ },
+ {
+  "run": 4,
+  "model": "alg_ERM_seed1",
+  "acc_gt": 0.9219027970877995,
+  "acc_ssme": 0.9480392156862745,
+  "acc_labeled": 1.0
+ },
+ {
+  "run": 4,
+  "model": "alg_ERM_seed2",
+  "acc_gt": 0.9215589541193883,
+  "acc_ssme": 0.942156862745098,
+  "acc_labeled": 1.0
+ },
+ {
+  "run": 4,
+  "model": "alg_IRM_seed1",
+  "acc_gt": 0.8908821814593891,
+  "acc_ssme": 0.9333333333333332,
+  "acc_labeled": 1.0
+ },
+ {
+  "run": 4,
+  "model": "alg_IRM_seed2",
+  "acc_gt": 0.8873690033038825,
+  "acc_ssme": 0.9333333333333332,
+  "acc_labeled": 1.0
+ }
+]

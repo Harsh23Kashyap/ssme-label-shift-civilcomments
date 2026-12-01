@@ -1,0 +1,19 @@
+Loading CivilComments dataset...
+Number of examples: 133782
+No. of Labeled Examples:  10
+No. of Unlabeled Examples:  50
+Subgroups:  None
+Running SSME...
+  0%|          | 0/20 [00:00<?, ?it/s] 90%|█████████ | 18/20 [00:00<00:00, 154.70it/s]100%|██████████| 20/20 [00:00<00:00, 147.77it/s]
+Estimated priors:  [np.float64(0.9), np.float64(0.1)]
+  demographic          model       acc  ...    auc_gt     auprc  auprc_gt
+0      global      alg_CORAL  0.900000  ...  0.858200  0.417424  0.393721
+1      global        alg_ERM  0.916667  ...  0.935778  0.859259  0.715481
+2      global        alg_IRM  0.883333  ...  0.913958  0.881944  0.651181
+3      global  alg_ERM_seed1  0.900000  ...  0.935842  0.830688  0.716338
+4      global  alg_ERM_seed2  0.883333  ...  0.938677  0.797354  0.725818
+5      global  alg_IRM_seed1  0.883333  ...  0.908354  0.822505  0.657277
+6      global  alg_IRM_seed2  0.883333  ...  0.917929  0.786111  0.651924
+
+[7 rows x 10 columns]
+Saving results to ./outputs/CivilComments__alg_CORAL-alg_ERM-alg_IRM-alg_ERM_seed1-alg_ERM_seed2-alg_IRM_seed1-alg_IRM_seed2__None__labeled__0__10_50.csv

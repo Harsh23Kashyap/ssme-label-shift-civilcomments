@@ -1,0 +1,190 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "With 20 labeled points at positive rate 0.114 and 1,000 unlabeled points at positive rate 0.30, SSME's accuracy MAE was 3.75 points over 60 of 60 evaluation splits.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/mae_mean/mae_ssme",
+    "results/extension-analysis.json#/n_splits",
+    "results/rerun.json",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "20",
+    "0.114",
+    "1,000",
+    "0.30",
+    "3.75",
+    "60"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "BBSE, the control, had accuracy MAE 9.88 points on the same splits, and labeled-alone accuracy had 8.09 points.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/mae_mean/mae_bbse",
+    "results/extension-analysis.json#/mae_mean/mae_labeled",
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "9.88",
+    "8.09"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "BBSE MAE minus SSME MAE had mean 6.13 points (sd 9.15, paired t 95% interval 3.77 to 8.49), meeting the sealed target of at least 1.5 points with the lower bound above 0.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/primary/value",
+    "results/extension-analysis.json#/primary/sd",
+    "results/extension-analysis.json#/primary/t_ci95",
+    "results/extension-analysis.json#/primary/target_met",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "6.13",
+    "9.15",
+    "95",
+    "3.77",
+    "8.49",
+    "1.5",
+    "0"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The bootstrap 95% interval over splits was 4.20 to 8.73.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/primary/bootstrap_ci95"
+   ],
+   "display_values": [
+    "95",
+    "4.20",
+    "8.73"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "SSME had the lower MAE on 53 of 60 splits and BBSE on 7 of 60 (sign test p = 7.7e-10).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/discordance"
+   ],
+   "display_values": [
+    "53",
+    "60",
+    "7",
+    "7.7e-10"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "SSME's learned positive rate was closer to the pooled true rate than the labeled rate on 52 of 60 splits, against a sealed threshold of 48.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/mechanism/splits_passing",
+    "results/extension-analysis.json#/mechanism/threshold"
+   ],
+   "display_values": [
+    "52",
+    "60",
+    "48"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Mean positive rates: SSME learned 0.238, labeled set 0.158, BBSE 0.292, pooled truth 0.297; BBSE loses on TPR and FPR from 20 labels, not on prevalence.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/mechanism/prior_learned_mean",
+    "results/extension-analysis.json#/mechanism/prior_labeled_mean",
+    "results/extension-analysis.json#/mechanism/prior_bbse_mean",
+    "results/extension-analysis.json#/mechanism/prior_pooled_true_mean"
+   ],
+   "display_values": [
+    "0.238",
+    "0.158",
+    "0.292",
+    "0.297",
+    "20"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separately written validator passed 19 of 19 checks and rejected 7 of 7 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json",
+    "validate/validate_extension.py"
+   ],
+   "display_values": [
+    "19",
+    "7"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun matched 2,640 values over 60 of 60 splits with 0 differences at tolerance 1e-9.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json",
+    "validate/compare_rerun.py"
+   ],
+   "display_values": [
+    "2,640",
+    "60",
+    "0",
+    "1e-9"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "On no-shift development splits 0 to 4, the authors' code gave SSME accuracy MAE 2.58 against 8.54 for labeled alone, lower on 5 of 5 splits; the paper reports 2.34 over 50 splits.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/dev-slice.json",
+    "BASELINE_FIDELITY.md",
+    "SOURCES.md"
+   ],
+   "display_values": [
+    "0",
+    "4",
+    "2.58",
+    "8.54",
+    "5",
+    "2.34",
+    "50"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The evaluation sd of the paired difference (9.15) was more than twice the development sd (4.10) used for the power calculation.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-analysis.json#/primary/sd",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "9.15",
+    "4.10"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Tested on one dataset, one shift size, 20 labels and accuracy only, with 20 EM epochs rather than the paper's 1,000.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "20",
+    "1,000"
+   ]
+  }
+ ]
+}

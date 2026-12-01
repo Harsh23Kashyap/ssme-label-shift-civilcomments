@@ -1,0 +1,14 @@
+{
+ "released": "CivilComments__alg_CORAL-alg_ERM-alg_IRM-alg_ERM_seed1-alg_ERM_seed2-alg_IRM_seed1-alg_IRM_seed2__None__labeled__0__10_50.csv",
+ "max_abs_diff": {
+  "acc": 2.220446049250313e-16,
+  "ece": 0.0,
+  "auc": 2.220446049250313e-16,
+  "auprc": 1.1102230246251565e-16,
+  "acc_gt": 0.0,
+  "ece_gt": 2.8229773778393197e-05,
+  "auc_gt": 4.440892098500626e-16,
+  "auprc_gt": 1.1102230246251565e-16
+ },
+ "rows": 7
+}

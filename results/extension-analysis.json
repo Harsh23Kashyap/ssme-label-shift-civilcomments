@@ -1,0 +1,46 @@
+{
+ "input": "results/extension/splits.json",
+ "input_sha256": "e74045fef14681e78c7561f902b7f61b34e9203aa69521f7b9e7ad9f6d9185fc",
+ "n_splits": 60,
+ "primary": {
+  "statistic": "mean over splits of (BBSE MAE minus SSME MAE), accuracy, percentage points",
+  "value": 6.128582712377129,
+  "sd": 9.147843510847057,
+  "t_ci95": [
+   3.765444151168944,
+   8.491721273585313
+  ],
+  "bootstrap_ci95": [
+   4.196635204476133,
+   8.727778722806377
+  ],
+  "target": 1.5,
+  "target_met": true,
+  "reading": "target met"
+ },
+ "mae_mean": {
+  "mae_ssme": 3.753666108217313,
+  "mae_bbse": 9.882248820594441,
+  "mae_labeled": 8.085880917267554
+ },
+ "discordance": {
+  "splits_ssme_lower": 53,
+  "splits_bbse_lower": 7,
+  "ties": 0,
+  "sign_test_p": 7.671918274276823e-10,
+  "sign_test_agrees_with_t": true,
+  "floor_rule": "directional if min(splits_ssme_lower, splits_bbse_lower) >= 10 or the sign test agrees with the t interval",
+  "directional": true
+ },
+ "mechanism": {
+  "rule": "learned prior closer to the pooled true positive rate than the labeled positive rate, on at least 48 splits",
+  "splits_passing": 52,
+  "threshold": 48,
+  "met": true,
+  "prior_learned_mean": 0.2380718954248366,
+  "prior_bbse_mean": 0.2924399268275994,
+  "prior_labeled_mean": 0.15833333333333333,
+  "prior_pooled_true_mean": 0.2972222222222223
+ },
+ "seconds_per_split_mean": 17.643666666666665
+}

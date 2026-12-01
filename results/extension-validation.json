@@ -1,0 +1,208 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/splits.json": "e74045fef14681e78c7561f902b7f61b34e9203aa69521f7b9e7ad9f6d9185fc",
+  "results/extension/progress.jsonl": "edceb82443ec76f6af2c4a191214b33550716fcb554735f608cc43ff8277f714",
+  "results/extension-analysis.json": "6846de54e4e520e55499a235fb46acbc9ef8ead41bc394756a7a0b0d453ad5c4",
+  "PROTOCOL.md": "359b3c2531fc519a5d22e487a481995f851a651d86de03f8eca107592218c915"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "split ids are 100 to 159 in order",
+   "ok": true,
+   "detail": "60 ids"
+  },
+  {
+   "name": "no development split used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "config matches protocol",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "7 classifiers per method per split",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "accuracies in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "labeled-alone accuracies are multiples of 1/20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "labeled set has both classes and unlabeled pool has exactly 300 positives",
+   "ok": true,
+   "detail": "failing splits []"
+  },
+  {
+   "name": "stored per-split MAEs equal MAE recomputed from per-classifier values",
+   "ok": true,
+   "detail": "failing splits []"
+  },
+  {
+   "name": "progress.jsonl agrees with splits.json",
+   "ok": true,
+   "detail": "60 lines; failing []"
+  },
+  {
+   "name": "analysis input hash equals splits.json hash",
+   "ok": true,
+   "detail": "e74045fef14681e78c7561f902b7f61b34e9203aa69521f7b9e7ad9f6d9185fc"
+  },
+  {
+   "name": "primary endpoint matches analysis",
+   "ok": true,
+   "detail": "recomputed 6.128582712377"
+  },
+  {
+   "name": "t interval matches analysis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bootstrap interval matches analysis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean MAEs match analysis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordance counts match analysis",
+   "ok": true,
+   "detail": "53 vs 7 of 60"
+  },
+  {
+   "name": "sign test p matches analysis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism count matches analysis",
+   "ok": true,
+   "detail": "52 of 60"
+  },
+  {
+   "name": "target verdict matches analysis",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism verdict matches analysis",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two splits",
+   "rejected": true,
+   "failed_checks": [
+    "split ids are 100 to 159 in order",
+    "progress.jsonl agrees with splits.json",
+    "analysis input hash equals splits.json hash",
+    "bootstrap interval matches analysis"
+   ]
+  },
+  {
+   "name": "change one SSME estimate by 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "stored per-split MAEs equal MAE recomputed from per-classifier values",
+    "analysis input hash equals splits.json hash",
+    "primary endpoint matches analysis",
+    "t interval matches analysis",
+    "bootstrap interval matches analysis",
+    "mean MAEs match analysis"
+   ]
+  },
+  {
+   "name": "membership change: one extra unlabeled positive",
+   "rejected": true,
+   "failed_checks": [
+    "labeled set has both classes and unlabeled pool has exactly 300 positives",
+    "analysis input hash equals splits.json hash"
+   ]
+  },
+  {
+   "name": "membership change: replace split 159 with dev split 3",
+   "rejected": true,
+   "failed_checks": [
+    "split ids are 100 to 159 in order",
+    "no development split used",
+    "progress.jsonl agrees with splits.json",
+    "analysis input hash equals splits.json hash"
+   ]
+  },
+  {
+   "name": "label flip in labeled set (one labeled accuracy moves by 1/20)",
+   "rejected": true,
+   "failed_checks": [
+    "stored per-split MAEs equal MAE recomputed from per-classifier values",
+    "analysis input hash equals splits.json hash",
+    "mean MAEs match analysis"
+   ]
+  },
+  {
+   "name": "flip ground truth accuracy to its complement",
+   "rejected": true,
+   "failed_checks": [
+    "stored per-split MAEs equal MAE recomputed from per-classifier values",
+    "analysis input hash equals splits.json hash",
+    "primary endpoint matches analysis",
+    "t interval matches analysis",
+    "bootstrap interval matches analysis",
+    "mean MAEs match analysis"
+   ]
+  },
+  {
+   "name": "drop one split",
+   "rejected": true,
+   "failed_checks": [
+    "split ids are 100 to 159 in order",
+    "progress.jsonl agrees with splits.json",
+    "analysis input hash equals splits.json hash",
+    "primary endpoint matches analysis",
+    "t interval matches analysis",
+    "bootstrap interval matches analysis",
+    "mean MAEs match analysis",
+    "discordance counts match analysis",
+    "sign test p matches analysis",
+    "mechanism count matches analysis"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 6.128582712377129,
+  "sd": 9.147843510847057,
+  "t_ci95": [
+   3.765444151168944,
+   8.491721273585313
+  ],
+  "bootstrap_ci95": [
+   4.196635204476133,
+   8.727778722806377
+  ],
+  "mae_mean": {
+   "mae_ssme": 3.753666108217313,
+   "mae_bbse": 9.882248820594441,
+   "mae_labeled": 8.085880917267554
+  },
+  "splits_ssme_lower": 53,
+  "splits_bbse_lower": 7,
+  "sign_test_p": 7.671918274276823e-10,
+  "mechanism_splits_passing": 52,
+  "n_splits": 60
+ }
+}

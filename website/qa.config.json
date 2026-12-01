@@ -1,0 +1,20 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-043-bench"],
+  "steps": [
+    {"name": "choose split 131", "actions": [{"select": ["#split", "131"]}], "expect": [{"text": ["#chart-note", "Split 131"]}, {"text": ["#result", "Split 131"]}]},
+    {"name": "compare with split 100", "actions": [{"select": ["#compare", "100"]}], "expect": [{"text": ["#result", "Split 131 against split 100"]}, {"count": ["#result tbody tr", 6]}]},
+    {"name": "clear the comparison", "actions": [{"select": ["#compare", ""]}], "expect": [{"text": ["#result", "SSME accuracy MAE"]}]},
+    {"name": "open saved split", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#chart-note", "Split 100"]}]},
+    {"name": "walk through classifiers", "actions": [{"click": "#play"}, {"wait": 300}], "expect": [{"text": ["#walk-caption", "alg_CORAL: true"]}, {"text": ["#playstate", "playing"]}]},
+    {"name": "pause walk", "actions": [{"click": "#pause"}], "expect": [{"text": ["#playstate", "paused"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#walk-all"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"select": ["#compare", "120"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

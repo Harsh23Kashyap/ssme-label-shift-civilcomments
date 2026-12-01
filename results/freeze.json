@@ -1,0 +1,14 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T15:58:02+0530",
+ "files": {
+  "PROTOCOL.md": "359b3c2531fc519a5d22e487a481995f851a651d86de03f8eca107592218c915",
+  "environment/requirements.in": "b9ae11e63db145f196810077af934b9ebf7c29079d4cd2480dd4465580ec506a",
+  "environment/requirements.lock.txt": "e09ce39c238190f5a41a0a6170fa94dd81cdf6452e90308ce401a06bdb040ddf",
+  "scripts/launch_extension.py": "16a63aba10e77f220af70206b389f0f0d55e3f6d8efd2e7e1eb9671cf6f91f22",
+  "scripts/run_extension.py": "a879bdf2db8838d65b8c1c8341e36e67eaed2c9bd9bc91a278255b33a8a4fbe1",
+  "src/ssme_shift/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/ssme_shift/core.py": "7751bb4e85907797d710223dedd7a1653ec4ac12a4124e1305515a73e8d93de9",
+  "tests/test_extension.py": "cba2cc2bd6159b6e07241b7dfdf6cd6b02455d7d6d1cba6b93d071ae561e56e6"
+ }
+}

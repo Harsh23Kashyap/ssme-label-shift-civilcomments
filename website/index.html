@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>SSME when the unlabeled pool has more toxic comments</title>
+  <meta name="description" content="An independent study of SSME, a method that estimates several classifiers' accuracy from a few labels and many unlabeled scores, tested when the unlabeled pool has a higher positive rate than the labeled set.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of a model-evaluation paper by Shanmugam, Sadhuka, Raghavan, Guttag, Berger and Pierson</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="sheet" hidden>
+      <h2>The saved results could not be loaded</h2>
+      <p>The page reads one file, data.json, which holds the validated split results. It did not arrive or could not be read. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="title">
+        <div class="lead-text">
+          <h1 id="title">Does SSME still estimate toxicity classifiers' accuracy when the unlabeled pool has more toxic comments?</h1>
+          <p class="question">SSME (semi-supervised model evaluation) estimates the accuracy of several classifiers at once. It fits one mixture model to all of their scores, using a handful of labeled comments and many unlabeled ones. We asked whether it still works when the unlabeled comments are toxic more often than the labeled ones.</p>
+          <h2 class="setting">No shift: the paper's setting, rerun with the authors' code</h2>
+          <p>The paper compares SSME with scoring the labeled points alone, across datasets and metrics. On CivilComments accuracy we ran the authors' code first.</p>
+          <p class="claim" data-claim="C10"></p>
+          <h2 class="setting">Shifted pool: our extension, unlabeled comments toxic more often</h2>
+          <p class="claim finding" data-claim="C1"></p>
+          <p class="claim" data-claim="C2"></p>
+        </div>
+        <aside class="saved sheet" aria-labelledby="saved-title">
+          <h2 id="saved-title">One saved split</h2>
+          <p class="muted" id="saved-caption"></p>
+          <dl class="pair-list ledger" id="saved-ledger"></dl>
+          <button id="open-saved" type="button" class="primary">Open this split in the bench</button>
+        </aside>
+      </section>
+
+      <section class="halves" aria-label="The paper and our work">
+        <article class="sheet half">
+          <h2>The paper: SSME with no shift between pools</h2>
+          <h3>What it set out to do</h3>
+          <p>Labels are expensive, so teams often pick between models using very few labeled examples. The paper asks whether unlabeled model scores, which are cheap, can sharpen the estimate of each model's accuracy, calibration error, AUC and AUPRC.</p>
+          <h3>Method in plain terms</h3>
+          <p>Each classifier gives every comment a score. SSME treats the vector of all classifiers' scores as coming from two clouds, one for toxic and one for non-toxic comments, and fits both clouds with kernel density estimates. The labeled comments pin each cloud down; the unlabeled ones fill in its shape. Once each unlabeled comment has a probability of being toxic, every classifier's accuracy follows.</p>
+          <h3>What we reproduced, and how close</h3>
+          <p class="claim" data-claim="C10"></p>
+          <p>We ran five development splits, not the paper's full set, so this checks the direction and rough size, not the reported mean.</p>
+        </article>
+        <article class="sheet half">
+          <h2>Our extension: labeled set and unlabeled pool at different positive rates</h2>
+          <h3>Setup</h3>
+          <p>The paper lists shift between labeled and unlabeled data as future work. We drew the unlabeled pool so that it has more toxic comments than the labeled set, and scored each estimate against accuracy reweighted to the unlabeled rate. The control is BBSE (black-box shift estimation), which is built for this kind of shift and saw the same points.</p>
+          <h3>Result on 60 sealed evaluation splits</h3>
+          <p class="claim" data-claim="C1"></p>
+          <p class="claim" data-claim="C2"></p>
+          <p class="claim" data-claim="C3"></p>
+          <p class="claim" data-claim="C5"></p>
+          <h3>Why SSME held up</h3>
+          <p class="claim" data-claim="C6"></p>
+          <p class="claim" data-claim="C7"></p>
+          <h3>Limits of this result</h3>
+          <p class="claim" data-claim="C12"></p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench sheet" aria-labelledby="bench-title">
+        <h2 id="bench-title">Split bench: shifted pool, one evaluation split at a time</h2>
+        <p class="muted">Pick a split to see each classifier's true accuracy on the shifted target and how far each estimate landed from it. Pick a second split to compare. Export writes the split values with their provenance.</p>
+        <div class="controls">
+          <label class="field">Split
+            <select id="split"></select>
+          </label>
+          <label class="field">Compare with
+            <select id="compare"></select>
+          </label>
+          <button id="export" type="button">Export split as JSON</button>
+        </div>
+
+        <div class="evidence">
+          <h3 id="evidence-title">Error threads</h3>
+          <ul class="legend" aria-label="Chart marks">
+            <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="14" class="m-truth"></line></svg>True accuracy</li>
+            <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" class="m-ssme"></circle></svg>SSME</li>
+            <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" class="m-bbse"></rect></svg>BBSE</li>
+            <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" class="m-lab"></circle></svg>Labeled alone</li>
+          </ul>
+          <div class="scroll-region" role="region" aria-label="Error threads chart, scrolls sideways" tabindex="0">
+            <svg id="chart" role="img" aria-labelledby="chart-desc" viewBox="0 0 720 320"><desc id="chart-desc">Per classifier, the true accuracy and the three estimates for the selected split</desc></svg>
+          </div>
+          <p class="muted" id="chart-note"></p>
+          <div class="walk">
+            <button id="play" type="button">Walk through the classifiers</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="reset" type="button">Reset</button>
+            <p id="playstate" aria-live="polite">ready</p>
+          </div>
+          <p id="walk-caption" class="walk-caption"></p>
+          <ol id="walk-all" class="walk-all" hidden></ol>
+        </div>
+
+        <div class="tables">
+          <div class="scroll-region" role="region" aria-label="Per-classifier values, scrolls sideways" tabindex="0">
+            <table id="classifier-table">
+              <caption>Accuracy per classifier on the selected split, shifted target</caption>
+              <thead><tr><th scope="col">Classifier</th><th scope="col">True</th><th scope="col">SSME</th><th scope="col">BBSE</th><th scope="col">Labeled alone</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="result" class="result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>Reproduction of the paper's setting</summary>
+          <p class="claim" data-claim="C10"></p>
+          <p>Before the extension, the authors' code replayed their released output for one split. We then wrote our own SSME from the paper's method description and checked it against their code on the same development splits.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>SSME here uses a logit transform of each classifier's positive score, a two-component kernel density mixture with one shared bandwidth, and stochastic EM. BBSE takes each classifier's true and false positive rates from the labeled points and solves for the unlabeled positive rate from how often the classifier says positive.</p>
+          <p class="claim" data-claim="C12"></p>
+          <p class="claim" data-claim="C11"></p>
+          <p>BBSE also did worse than scoring the labeled points alone, so it is a weak control at this label budget. A stronger shift-aware baseline was not tried.</p>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <p class="claim" data-claim="C4"></p>
+          <p class="claim" data-claim="C8"></p>
+          <p class="claim" data-claim="C9"></p>
+          <p>The bench reads the same per-split file the validator recomputed. Each claim's source files are listed below.</p>
+          <ul id="evidence-list" class="evidence-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Shanmugam, Sadhuka, Raghavan, Guttag, Berger, Pierson, "Evaluating multiple models using labeled and unlabeled data", <a href="https://arxiv.org/abs/2501.11866v3">arXiv 2501.11866v3</a>.</li>
+            <li>Authors' code: <a href="https://github.com/divyashan/SSME">github.com/divyashan/SSME</a>. No license file was found, so it was run privately for the baseline only and none of it is published here; the method was written again from the paper.</li>
+            <li>Data: CivilComments through the <a href="https://github.com/p-lambda/wilds">WILDS</a> release, which states the dataset is CC0. The classifier scores come from the authors' repository and stay private; this site shows only accuracies and estimates computed from them. Comment text was not read.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Evaluating multiple models using labeled and unlabeled data"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

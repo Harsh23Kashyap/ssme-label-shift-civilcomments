@@ -1,0 +1,58 @@
+{
+  "paper": {
+    "title": "Evaluating multiple models using labeled and unlabeled data",
+    "version": "arXiv 2501.11866v3 (13 Oct 2025)",
+    "url": "https://arxiv.org/abs/2501.11866v3",
+    "pdf_sha256": "9325c455388c1eac6973f32fe403642f596bbc0ebeba45dc9742de641edc73bb"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Problem Setting",
+    "3 Method (Step 1, Step 2, 3.1 Implementation, 3.2 Theoretical analysis statement)",
+    "4 Experiments (4.1 Datasets, 4.2 Baselines, 4.3 Evaluation)",
+    "5 Results (5.1 comparison to baselines, case studies)",
+    "7 Discussion (limitations)",
+    "Appendix data description: Toxicity detection paragraph",
+    "Appendix table: binary classifier ground truth metrics (Toxicity Detection rows)",
+    "Appendix tables: binary MAE for accuracy, ECE, AUC, AUPRC (Toxicity Detection rows)"
+  ],
+  "pages_total": 30,
+  "pages_read": 12,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 22],
+  "pages_skimmed": 18,
+  "pages_skimmed_list": [10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30],
+  "figures_total": 7,
+  "figures_inspected": [
+    "Figure 1 (SSME explainer, caption read from source)",
+    "Figure 2 (binary_results.png, viewed as image; Toxicity Detection row)"
+  ],
+  "source_bundle_sha256": "2ab0dc4dfb1910c43e57eed794424bebb23074db5544ed4ba6a87c9152e0a11e",
+  "code": {
+    "repo": "https://github.com/divyashan/SSME",
+    "commit": "6052ecb233998832c24e89df71f8f8a71fd45e4a",
+    "license": "none found (no LICENSE file); private use only",
+    "files_read": [
+      {"path": "run_ssme.py", "lines": 139},
+      {"path": "model.py", "lines": 153},
+      {"path": "baselines.py", "lines": 13},
+      {"path": "utils.py (DATASET_INFO and N_DRAWS only)", "lines": 30},
+      {"path": "README.md", "lines": 30},
+      {"path": "environment.yml (first 60 lines)", "lines": 60}
+    ]
+  },
+  "excluded": [
+    {"path": "utils.py metric helpers (create_metrics_df, calculate_bandwidth, sample_data)", "reason": "express depth; to read at baseline stage"},
+    {"path": "demo_notebook.ipynb", "reason": "express depth; run path is run_ssme.py"},
+    {"path": "inputs/MultiNLI, outputs/", "reason": "not on the reproduced code path"},
+    {"path": "Appendix proofs, normalizing-flow variant, ensembling, multiclass, MIMIC-IV subgroup results", "reason": "outside the reproduced result; MIMIC-IV is credentialed data"}
+  ],
+  "open_questions": [
+    "Paper says EM runs 1000 epochs; model.py defaults to 20 epochs (method_config 'epochs', 20) and run_ssme.py does not override it. Which setting produced the reported tables?",
+    "Paper fixes lambda_U = 1; model.py multiplies labeled sample weights by labeled_data_weight = 10.0. Is the reported run equivalent to lambda_U = 0.1?",
+    "run_ssme.py splits the score file 50/50 into estimation pool and evaluation set; the appendix gives a CivilComments evaluation split of 66,891 examples. Does the shipped score file match that split?",
+    "run_ssme.py parses -sim as a string with default False, so any value passed (even 'False') enables simulation mode.",
+    "The precomputed CivilComments scores ship in an unlicensed repository; public runs need scores regenerated from the CC0 data and MIT-licensed WILDS models."
+  ]
+}

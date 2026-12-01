@@ -1,0 +1,9 @@
+{
+ "slug": "study-043",
+ "institution": "University of California, Berkeley",
+ "area": "machine learning evaluation: semi-supervised estimation of classifier accuracy",
+ "accent": "#a01184",
+ "type_pairing": "Big Caslon headings and key figures / Avenir text / Menlo split ids, classifier names and figures",
+ "archetype": "moderation sheet: question, paper result, our finding and control beside one saved split's ledger, then the paper half beside our half under setting-named headings, then a split bench with split list, evidence sheet, compare picker, classifier walk-through and export, one error-thread chart, then closed disclosures",
+ "signature": "error threads: per classifier a truth notch on an accuracy scale with a thread to each estimator's mark, thread length equal to that estimator's error"
+}
