@@ -1,6 +1,5 @@
 # Paper selection
 
-Checked 2026-12-01. Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes the feasibility gate. No pre-screen file existed at tracker/eligibility/emma-pierson-uc-berkeley.json on 2026-12-01, so nothing was inherited. Candidates came from the arXiv author listing for "Emma Pierson" (49 entries returned). She named or offered no paper.
 
 ## Candidate 1: Domain constraints improve risk prediction when outcome data is missing
 
