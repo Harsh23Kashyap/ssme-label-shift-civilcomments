@@ -62,4 +62,4 @@ One dataset, one shift size (0.114 to 0.30), 20 labels, 1,000 unlabeled points, 
 
 Our code is MIT (`LICENSE`). Data and third-party terms are in `DATA_AND_LICENSES.md` and `THIRD_PARTY_NOTICES.md`. The method is from the paper above; the SSME repository has no license, so none of its code is included and the method was written again from the paper.
 
-This is an independent study by Harsh Kashyap, written with AI assistance. It is not affiliated with or endorsed by the paper's authors or their institutions.
+This is an independent study by Harsh Kashyap. It is not affiliated with or endorsed by the paper's authors or their institutions.
