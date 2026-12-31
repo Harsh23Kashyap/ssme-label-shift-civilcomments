@@ -13,7 +13,7 @@
   <header class="masthead">
     <p class="kicker">Independent study of a model-evaluation paper by Shanmugam, Sadhuka, Raghavan, Guttag, Berger and Pierson</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="sheet" hidden>
       <h2>The saved results could not be loaded</h2>
@@ -24,7 +24,7 @@
       <section class="lead" aria-labelledby="title">
         <div class="lead-text">
           <h1 id="title">Toxicity estimates under changing comment mixes</h1>
-<details class="study-question"><summary>Read the full question</summary><p>Does SSME still estimate toxicity classifiers' accuracy when the unlabeled pool has more toxic comments?</p></details>
+<details class="study-question"><summary>Read the full question</summary><p>How accurate are the estimates when toxic comments are more common in the unlabeled pool?</p></details>
           <p class="question">SSME (semi-supervised model evaluation) estimates the accuracy of several classifiers at once. It fits one mixture model to all of their scores, using a handful of labeled comments and many unlabeled ones. We asked whether it still works when the unlabeled comments are toxic more often than the labeled ones.</p>
           <h2 class="setting">No shift: the paper's setting, rerun with the authors' code</h2>
           <p>The paper compares SSME with scoring the labeled points alone, across datasets and metrics. On CivilComments accuracy we ran the authors' code first.</p>
